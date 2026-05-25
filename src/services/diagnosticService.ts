@@ -1,7 +1,6 @@
 import { DiagnosticQuestion, DiagnosticResult } from '../types';
 import chaptersData from '../data/chapters.json';
-
-const GROQ_PROXY_URL = 'https://backend-n6jop.sevalla.app/api/groq-chat';
+import { GROQ_PROXY_URL } from './config';
 
 export async function generateDiagnosticTest(classLevel: number, chapterId: string): Promise<DiagnosticQuestion[]> {
   const chapter = chaptersData.find(c => c.id === chapterId);
@@ -54,7 +53,7 @@ Requirements:
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        model: 'llama-3.1-8b-instant',
+        model: 'whisper-large-v3',
         messages: [
           { role: 'system', content: prompt },
           { role: 'user', content: 'Generate 15 diagnostic math questions as described.' }
@@ -246,7 +245,7 @@ async function generateRecommendations(
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        model: 'llama-3.1-8b-instant',
+            model: 'whisper-large-v3',
         messages: [
           { role: 'system', content: prompt },
           { role: 'user', content: 'Generate 5 personalized math study recommendations. based on ' }

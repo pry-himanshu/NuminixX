@@ -48,7 +48,7 @@ app.post('/api/groq-chat', async (req, res) => {
     }
 
     console.log('Groq API Request:', {
-      model: 'llama-3.1-8b-instant',
+      model: 'whisper-large-v3',
       messageCount: messages.length,
       timestamp: new Date().toISOString(),
       firstMessage: messages[0]
@@ -56,7 +56,7 @@ app.post('/api/groq-chat', async (req, res) => {
 
     const chatCompletion = await groq.chat.completions.create({
       messages,
-      model: 'llama-3.1-8b-instant',
+      model: 'whisper-large-v3',
       temperature: 0.7,
       max_tokens: 65000,
       top_p: 1,

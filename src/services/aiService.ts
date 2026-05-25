@@ -1,4 +1,4 @@
-const GROQ_PROXY_URL = 'https://backend-n6jop.sevalla.app/api/groq-chat';
+import { GROQ_PROXY_URL } from './config';
 import chaptersData from '../data/chapters.json';
 export interface AIResponse {
 	solution: string;
@@ -19,7 +19,7 @@ export async function solveMathProblem(question: string): Promise<AIResponse> {
 				"Content-Type": "application/json"
 			},
 			body: JSON.stringify({
-				model: "llama-3.1-8b-instant",
+				model: "whisper-large-v3",
 				messages
 			})
 		});
@@ -73,7 +73,7 @@ export async function generateQuestions(userProfile: any, selectedChapters: stri
 				"Content-Type": "application/json"
 			},
 			body: JSON.stringify({
-				model: "llama-3.1-8b-instant",
+				model: "whisper-large-v3",
 				messages
 			})
 		});

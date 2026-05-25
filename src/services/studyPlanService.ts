@@ -1,6 +1,6 @@
-const GROQ_PROXY_URL = 'https://backend-n6jop.sevalla.app/api/groq-chat';
 import { StudyPlan, Chapter, DiagnosticResult } from '../types';
 import chaptersData from '../data/chapters.json';
+import { GROQ_PROXY_URL } from './config';
 
   // ...existing code...
 const MODEL_NAME = 'openai/gpt-oss-20b';
@@ -45,7 +45,7 @@ Return only the JSON object.`;
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-  model: "llama-3.1-8b-instant",
+  model: "whisper-large-v3",
         messages: [
           { role: "user", content: prompt }
         ]

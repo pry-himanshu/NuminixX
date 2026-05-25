@@ -1,6 +1,6 @@
-const GROQ_PROXY_URL = 'https://backend-n6jop.sevalla.app/api/groq-chat';
-const MODEL_NAME = 'openai/gpt-oss-20b';
 import { supabase } from '../lib/supabase';
+import { GROQ_PROXY_URL } from './config';
+const MODEL_NAME = 'openai/gpt-oss-20b';
 
   // ...existing code...
 // Use a valid model name for GROQ API (update as needed)
@@ -255,7 +255,7 @@ Requirements:
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: "llama-3.1-8b-instant",
+          model: "whisper-large-v3",
           messages: [{ role: "user", content: prompt }]
         })
       });
